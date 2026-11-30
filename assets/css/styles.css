@@ -564,3 +564,10 @@ img{height:auto}
 
 /* Batch 3: Products label inside the summary is a real link to /products. */
 .nav-products-link{color:inherit;text-decoration:none;display:inline-flex;align-items:center;align-self:stretch}
+
+/* Blog cover images (2026-12-01): true 2:1 display, blog pages only.
+   Article main images sized by their width/height attributes need no rule;
+   the two rules below only retarget the figure pattern and index cards
+   through blog-only modifier classes, so non-blog pages are unaffected. */
+.article-figure.cover-figure img{aspect-ratio:2/1}
+.card-img.blog-card-img{aspect-ratio:2/1;height:auto}
