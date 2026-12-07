@@ -32,7 +32,7 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function load() {
     if (index || loading) return; loading = true;
-    fetch('/assets/search-index.json?v=20261201-2').then(function (r) { return r.json(); }).then(function (d) { index = d; render(); }).catch(function () { loading = false; });
+    fetch('/assets/search-index.json?v=20261207-1').then(function (r) { return r.json(); }).then(function (d) { index = d; render(); }).catch(function () { loading = false; });
   }
   // Base code: "CNMG432-PM" matches on CNMG432, "CNMG 120408" on CNMG120408.
   // The buyer's full original input is kept separately for the inquiry prefill.
