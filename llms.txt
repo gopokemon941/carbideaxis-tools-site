@@ -1,0 +1,52 @@
+# CarbideAxis
+
+> Carbide cutting tools, matched by ISO code or photo. Main line: turning inserts.
+> Supplier in Qinghe, Hebei, China. Sells inserts only; buyers use their own holders.
+
+## Key facts
+
+- 12 regularly stocked turning insert models; minimum order is 10 pieces per model for those 12.
+- For other models, send the full ISO code so the minimum order can be confirmed per model.
+- Trial orders take 7-15 days.
+- Photo matching: send photos of the insert and its holder seat, and get a preliminary identification and match within 1 working day.
+- Inserts only: no holders supplied; holder fit is checked per order.
+
+## Products
+
+- [Turning inserts](https://www.carbideaxis.com/products/turning-inserts)
+- [CNMG120408](https://www.carbideaxis.com/products/cnmg120408)
+- [VBMT turning inserts](https://www.carbideaxis.com/products/vbmt-inserts)
+- [Milling inserts](https://www.carbideaxis.com/products/milling-inserts)
+- [Grooving inserts](https://www.carbideaxis.com/products/grooving-inserts)
+- [Threading inserts](https://www.carbideaxis.com/products/threading-inserts)
+- [PCD inserts for aluminum](https://www.carbideaxis.com/products/pcd-inserts)
+- [CBN inserts for hardened steel](https://www.carbideaxis.com/products/cbn-inserts)
+- [Cermet inserts](https://www.carbideaxis.com/products/cermet-inserts)
+- [Supply range and trial orders](https://www.carbideaxis.com/supply-range)
+- [Distributor supply](https://www.carbideaxis.com/distributor-supply)
+- [Insert identification by photo](https://www.carbideaxis.com/insert-identification)
+
+## Guides
+
+- [How to read an insert code](https://www.carbideaxis.com/blog/how-to-read-insert-code)
+- [Insert size chart](https://www.carbideaxis.com/guides/insert-size-chart)
+- [Workpiece material groups](https://www.carbideaxis.com/guides/workpiece-material-groups)
+- [Minimum order quantity](https://www.carbideaxis.com/guides/minimum-order-quantity)
+- [Cost per edge](https://www.carbideaxis.com/guides/cost-per-edge)
+- [What photos to send for insert matching](https://www.carbideaxis.com/blog/what-photos-to-send-for-insert-matching)
+- [How to run an insert trial](https://www.carbideaxis.com/blog/how-to-run-insert-trial)
+- [CCMT09T308 guide](https://www.carbideaxis.com/blog/ccmt09t308-guide)
+- [DCMT11T308 guide](https://www.carbideaxis.com/blog/dcmt11t308-guide)
+- [TNMG160408 guide](https://www.carbideaxis.com/blog/tnmg160408-guide)
+
+## Comparisons
+
+- [CNMG vs WNMG](https://www.carbideaxis.com/blog/cnmg-vs-wnmg)
+- [APKT vs APMT](https://www.carbideaxis.com/blog/apkt-vs-apmt)
+- [CCMT vs DCMT vs TCMT](https://www.carbideaxis.com/blog/ccmt-vs-dcmt-vs-tcmt)
+- [CCGT vs CCMT](https://www.carbideaxis.com/blog/ccgt-vs-ccmt)
+- [WNMG080408 guide](https://www.carbideaxis.com/blog/wnmg080408-guide)
+
+## Contact
+
+- [Contact CarbideAxis](https://www.carbideaxis.com/contact)
