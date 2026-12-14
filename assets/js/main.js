@@ -134,6 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
     recordInteraction('whatsapp_click'); openWhatsApp(button.dataset.wa);
   }));
   const params = new URLSearchParams(window.location.search);
+  const originalInsertCode = (params.get('code') || '').trim().slice(0, 250);
   const productName = Object.hasOwn(PRODUCT_QUERY_LABELS, params.get('product') || '') ? PRODUCT_QUERY_LABELS[params.get('product')] : '';
   const pageParts = window.location.pathname.replace(/\.html$/, '').replace(/\/$/, '').split('/').filter(Boolean);
   const pageProductName = ['products', 'seo', 'landing', 'ads'].includes(pageParts[0])
@@ -169,7 +170,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     updatePurposeDetails();
     const product = form.querySelector('[name="product"]');
-    if (product && (productName || pageProductName) && !product.value.trim()) product.value = productName || pageProductName;
+    if (product && originalInsertCode) product.value = originalInsertCode;
+    else if (product && !product.value.trim()) product.value = productName || pageProductName;
     // Keep general contact shortcuts in sync; product-card links keep their own topics.
     // Drafts stay on this page until the buyer chooses a contact channel.
     const whatsappShortcuts = [...document.querySelectorAll(

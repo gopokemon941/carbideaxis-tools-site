@@ -5,18 +5,22 @@
   // buyer is never reduced to the base code the search matched on.
   function rewriteHref(href, code) {
     if (href.indexOf('wa.me') > -1) {
+      var existing = new URL(href, window.location.origin).searchParams.get('text') || '';
+      if (existing.indexOf(code) > -1) return href;
       var add = encodeURIComponent(' Insert code: ' + code);
       if (href.indexOf('?text=') > -1 || href.indexOf('&text=') > -1) return href + add;
       return href + (href.indexOf('?') > -1 ? '&' : '?') + 'text=' + encodeURIComponent('Hello CarbideAxis, I would like to ask about an insert.') + add;
     }
     if (href.indexOf('/contact') === 0) {
-      return href + (href.indexOf('?') > -1 ? '&' : '?') + 'code=' + encodeURIComponent(code);
+      var contact = new URL(href, window.location.origin);
+      contact.searchParams.set('code', code);
+      return contact.pathname + contact.search + contact.hash;
     }
     return href;
   }
   try {
     var params = new URLSearchParams(window.location.search);
-    var landed = params.get('code');
+    var landed = (params.get('code') || '').trim().slice(0, 250);
     if (landed) {
       var links = document.querySelectorAll('a[href*="wa.me"], a[href^="/contact"]');
       for (var li = 0; li < links.length; li++) {
@@ -32,7 +36,7 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function load() {
     if (index || loading) return; loading = true;
-    fetch('/assets/search-index.json?v=20261210-1').then(function (r) { return r.json(); }).then(function (d) { index = d; render(); }).catch(function () { loading = false; });
+    fetch('/assets/search-index.json?v=20261214-1').then(function (r) { return r.json(); }).then(function (d) { index = d; render(); }).catch(function () { loading = false; });
   }
   // Base code: "CNMG432-PM" matches on CNMG432, "CNMG 120408" on CNMG120408.
   // The buyer's full original input is kept separately for the inquiry prefill.
@@ -44,7 +48,24 @@
     var m = flat.match(/^[A-Z]{4}\d{3,6}/);
     return m ? m[0] : flat;
   }
-  function isCodeLike(raw) { return /[A-Za-z]{4}\d/.test(raw); }
+  function isCodeLike(raw) { return /^[A-Z]{4}\d/.test(raw.toUpperCase().replace(/\s+/g, '')); }
+  function lookupStock(raw) {
+    var query = raw.toUpperCase().split(/[-–—]/)[0].replace(/[\s.]/g, '');
+    var category = index.find(function (e) { return Array.isArray(e.stockModels); });
+    if (!category) return null;
+    return category.stockModels.find(function (m) {
+      return [m.iso, m.ansi].some(function (alias) {
+        var key = alias.replace(/\./g, '');
+        return query === key || (query.indexOf(key) === 0 && /^[A-Z][A-Z0-9]*$/.test(query.slice(key.length)));
+      });
+    }) || null;
+  }
+  function resultUrl(path, raw) {
+    var url = new URL(path, window.location.origin);
+    url.pathname = url.pathname.replace(/\/$/, '') || '/';
+    if (isCodeLike(raw)) url.searchParams.set('code', raw.slice(0, 250));
+    return url.pathname + url.search + url.hash;
+  }
   function score(e, q, rawUpper) {
     var s = 0, i;
     for (i = 0; i < e.c.length; i++) {
@@ -72,6 +93,7 @@
   function render() {
     var raw = input.value.trim();
     if (!index || raw.length < 2) { box.innerHTML = ''; return; }
+    var stock = lookupStock(raw);
     var flat = raw.toUpperCase().replace(/[\s-]/g, '');
     var base = baseCode(raw);
     var hits = index.map(function (e) {
@@ -79,13 +101,17 @@
     })
       .filter(function (x) { return x.s > 0; })
       .sort(function (a, b) { return b.s - a.s; }).slice(0, 8);
-    if (!hits.length) {
-      box.innerHTML = '<div class="ss-none">No match on the site — send us the code or a photo and we will match it for you.</div>';
+    var primary = '';
+    if (stock) {
+      var target = stock.iso === 'CNMG120408' ? '/products/cnmg120408' : '/products/turning-inserts#model-' + stock.iso.toLowerCase();
+      primary = '<a href="' + esc(resultUrl(target, raw)) + '"><span class="ss-t">' + esc(stock.iso + ' / ' + stock.ansi) + '</span><span class="ss-d">Regular turning insert model — check the specification and send your full code for matching.</span></a>';
+    }
+    if (!hits.length && !primary) {
+      box.innerHTML = '<div class="ss-none">No match on the site. <a href="' + esc(resultUrl('/contact?product=turning-inserts', raw)) + '">Send us the code or a photo for matching.</a></div>';
       return;
     }
-    var suffix = isCodeLike(raw) ? '?code=' + encodeURIComponent(raw) : '';
-    box.innerHTML = hits.map(function (x) {
-      return '<a href="' + x.e.u + suffix + '"><span class="ss-t">' + esc(x.e.t) + '</span><span class="ss-d">' + esc(x.e.d.slice(0, 140)) + '</span></a>';
+    box.innerHTML = primary + hits.map(function (x) {
+      return '<a href="' + esc(resultUrl(x.e.u, raw)) + '"><span class="ss-t">' + esc(x.e.t) + '</span><span class="ss-d">' + esc(x.e.d.slice(0, 140)) + '</span></a>';
     }).join('');
   }
   input.addEventListener('focus', load);
